@@ -1,0 +1,14 @@
+[package]
+name = "inti-nusantara"
+version = "0.1.0"
+edition = "2021"
+description = "Fondasi inti sistem operasi NUSANTARA"
+
+[lib]
+path = "src/lib.rs"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
