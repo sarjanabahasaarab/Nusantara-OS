@@ -17,5 +17,5 @@ Ini baru pengarah logika umum. Belum memasang IDT pada x86-64, belum mengonfigur
 - [x] Tabel pengarah interupsi tetap dibuat.
 - [x] Pendaftaran, penghapusan, dan penerusan konteks dibuat.
 - [x] Pemeriksaan batas dan pendaftaran ganda ditambahkan.
-- [ ] Pengujian GitHub Actions berhasil.
+- [x] Pengujian GitHub Actions berhasil pada commit lengkap Phase 5.
 - [ ] Integrasi pengendali interupsi khusus x86-64 dan ARM64 belum dikerjakan.
