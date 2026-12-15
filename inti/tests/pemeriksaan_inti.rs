@@ -40,3 +40,35 @@ fn mendeteksi_tumpang_tindih() {
     assert!(a.bertumpang_tindih(&b));
     assert!(!a.bertumpang_tindih(&c));
 }
+
+#[test]
+fn menerima_informasi_pemuat_yang_sah() {
+    use inti_nusantara::{InformasiPemuat, TANDA_PEMUAT, VERSI_PEMUAT};
+    let wilayah = [WilayahMemori::baru(0x1000, 0x1000, JenisWilayah::Tersedia).unwrap()];
+    let info = InformasiPemuat::baru(TANDA_PEMUAT, VERSI_PEMUAT, Arsitektur::PcX86_64, &wilayah);
+    assert_eq!(info.validasi(), Ok(()));
+    assert_eq!(info.arsitektur(), Arsitektur::PcX86_64);
+}
+
+#[test]
+fn menolak_tanda_versi_dan_peta_pemuat_yang_tidak_sah() {
+    use inti_nusantara::{InformasiPemuat, KesalahanPemuat, TANDA_PEMUAT, VERSI_PEMUAT};
+    let kosong = [];
+    let info_tanda = InformasiPemuat::baru(0, VERSI_PEMUAT, Arsitektur::PcX86_64, &kosong);
+    assert_eq!(info_tanda.validasi(), Err(KesalahanPemuat::TandaTidakSah));
+    let info_versi = InformasiPemuat::baru(TANDA_PEMUAT, 99, Arsitektur::PcX86_64, &kosong);
+    assert_eq!(info_versi.validasi(), Err(KesalahanPemuat::VersiTidakDidukung));
+    let info_kosong = InformasiPemuat::baru(TANDA_PEMUAT, VERSI_PEMUAT, Arsitektur::PcX86_64, &kosong);
+    assert_eq!(info_kosong.validasi(), Err(KesalahanPemuat::PetaMemoriKosong));
+}
+
+#[test]
+fn menolak_peta_memori_pemuat_yang_saling_tumpang_tindih() {
+    use inti_nusantara::{InformasiPemuat, KesalahanPemuat, TANDA_PEMUAT, VERSI_PEMUAT};
+    let wilayah = [
+        WilayahMemori::baru(0x1000, 0x2000, JenisWilayah::Tersedia).unwrap(),
+        WilayahMemori::baru(0x2000, 0x1000, JenisWilayah::Cadangan).unwrap(),
+    ];
+    let info = InformasiPemuat::baru(TANDA_PEMUAT, VERSI_PEMUAT, Arsitektur::PerangkatArm64, &wilayah);
+    assert_eq!(info.validasi(), Err(KesalahanPemuat::PetaMemoriBertumpangTindih));
+}
