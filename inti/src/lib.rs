@@ -6,6 +6,8 @@
 
 pub mod keadaan;
 pub mod memori;
+pub mod pemuat;
 
 pub use keadaan::{Arsitektur, KeadaanInti, TahapMulai};
 pub use memori::{JenisWilayah, WilayahMemori};
+pub use pemuat::{InformasiPemuat, KesalahanPemuat, TANDA_PEMUAT, VERSI_PEMUAT};
