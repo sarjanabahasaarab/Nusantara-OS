@@ -17,5 +17,5 @@ Pengelola ini masih bekerja pada wilayah memori yang diberikan pemanggil. Belum 
 - [x] Pengelola bingkai 4 KiB diimplementasikan.
 - [x] Alokasi, pelepasan, dan penggunaan kembali bingkai diimplementasikan.
 - [x] Pemeriksaan kondisi batas dan kesalahan ditambahkan.
-- [ ] Pengujian GitHub Actions berhasil.
+- [x] Pengujian GitHub Actions berhasil pada commit lengkap Phase 4.
 - [ ] Integrasi ke pengelola memori kernel nyata belum dikerjakan.
