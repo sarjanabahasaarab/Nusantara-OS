@@ -18,7 +18,7 @@ Ini adalah fondasi pustaka inti, bukan kernel yang sudah dapat boot. Belum ada p
 - [x] Kode inti memakai `no_std` di luar pengujian dan melarang blok `unsafe`.
 - [x] Alur inisialisasi dan validasi wilayah memori diimplementasikan.
 - [x] Pengujian otomatis ditambahkan.
-- [ ] Pengujian `cargo test` di GitHub Actions berhasil.
+- [x] Pengujian `cargo test` di GitHub Actions berhasil.
 - [ ] Uji boot pada mesin virtual x86-64 dan perangkat ARM64 (dilakukan pada fase boot dan perangkat).
 
 ## Perintah pengujian lokal
