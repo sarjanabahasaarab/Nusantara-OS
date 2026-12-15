@@ -18,3 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Periksa struktur dan prinsip Phase 1
         run: python3 alat/periksa_phase1.py
+      - name: Siapkan Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Uji pustaka inti
+        run: cargo test --manifest-path inti/Cargo.toml
