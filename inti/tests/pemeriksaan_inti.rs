@@ -133,3 +133,62 @@ fn menolak_wilayah_dan_peta_bit_yang_tidak_memadai() {
         Err(KesalahanBingkai::PetaBitTidakCukup)
     ));
 }
+
+fn pengendali_uji(konteks: &mut inti_nusantara::KonteksInterupsi) {
+    konteks.atur_alamat_instruksi(konteks.alamat_instruksi() + 4);
+}
+
+#[test]
+fn pengarah_interupsi_meneruskan_ke_pengendali_terdaftar() {
+    use inti_nusantara::{KonteksInterupsi, PengarahInterupsi};
+    let mut pengarah = PengarahInterupsi::baru();
+    assert_eq!(pengarah.daftarkan(32, pengendali_uji), Ok(()));
+    assert_eq!(pengarah.jumlah_terdaftar(), 1);
+    let mut konteks = KonteksInterupsi::baru(32, 0, 0x1000);
+    assert_eq!(pengarah.teruskan(&mut konteks), Ok(()));
+    assert_eq!(konteks.alamat_instruksi(), 0x1004);
+}
+
+#[test]
+fn pengarah_interupsi_menolak_nomor_di_luar_batas() {
+    use inti_nusantara::{KesalahanInterupsi, KonteksInterupsi, PengarahInterupsi, JUMLAH_MAKSIMUM_INTERUPSI};
+    let mut pengarah = PengarahInterupsi::baru();
+    assert_eq!(
+        pengarah.daftarkan(JUMLAH_MAKSIMUM_INTERUPSI as u16, pengendali_uji),
+        Err(KesalahanInterupsi::NomorDiLuarBatas)
+    );
+    let mut konteks = KonteksInterupsi::baru(JUMLAH_MAKSIMUM_INTERUPSI as u16, 0, 0);
+    assert_eq!(
+        pengarah.teruskan(&mut konteks),
+        Err(KesalahanInterupsi::NomorDiLuarBatas)
+    );
+}
+
+#[test]
+fn pengarah_interupsi_menolak_pendaftaran_ganda_dan_penghapusan_tidak_sah() {
+    use inti_nusantara::{KesalahanInterupsi, PengarahInterupsi};
+    let mut pengarah = PengarahInterupsi::baru();
+    assert_eq!(pengarah.hapus(7), Err(KesalahanInterupsi::PengendaliBelumTerdaftar));
+    assert_eq!(pengarah.daftarkan(7, pengendali_uji), Ok(()));
+    assert_eq!(
+        pengarah.daftarkan(7, pengendali_uji),
+        Err(KesalahanInterupsi::PengendaliSudahTerdaftar)
+    );
+    assert_eq!(pengarah.hapus(7), Ok(()));
+    assert_eq!(pengarah.jumlah_terdaftar(), 0);
+    assert_eq!(
+        pengarah.hapus(7),
+        Err(KesalahanInterupsi::PengendaliBelumTerdaftar)
+    );
+}
+
+#[test]
+fn pengarah_interupsi_menerima_nomor_tertinggi_yang_valid() {
+    use inti_nusantara::{KonteksInterupsi, PengarahInterupsi, JUMLAH_MAKSIMUM_INTERUPSI};
+    let nomor = (JUMLAH_MAKSIMUM_INTERUPSI - 1) as u16;
+    let mut pengarah = PengarahInterupsi::baru();
+    assert_eq!(pengarah.daftarkan(nomor, pengendali_uji), Ok(()));
+    let mut konteks = KonteksInterupsi::baru(nomor, 0, 100);
+    assert_eq!(pengarah.teruskan(&mut konteks), Ok(()));
+    assert_eq!(konteks.alamat_instruksi(), 104);
+}
