@@ -16,5 +16,5 @@ Kontrak ini belum merupakan pemuat boot dan belum menghasilkan berkas EFI atau c
 - [x] Kontrak data pemuat didefinisikan.
 - [x] Validasi data serah-terima diimplementasikan.
 - [x] Pengujian otomatis untuk data sah dan data rusak ditambahkan.
-- [ ] Pengujian GitHub Actions berhasil.
-- [ ] Integrasi dengan pemuat boot nyata belum dikerjakan.
+- [x] Pengujian GitHub Actions berhasil pada commit lengkap Phase 3.
+- [ ] Integrasi dengan pemuat boot nyata belum dikerjakan (pekerjaan lanjutan).
