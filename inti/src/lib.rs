@@ -6,10 +6,12 @@
 
 pub mod keadaan;
 pub mod bingkai;
+pub mod interupsi;
 pub mod memori;
 pub mod pemuat;
 
 pub use keadaan::{Arsitektur, KeadaanInti, TahapMulai};
 pub use bingkai::{KesalahanBingkai, PengelolaBingkai, UKURAN_BINGKAI};
+pub use interupsi::{KesalahanInterupsi, KonteksInterupsi, PengarahInterupsi, JUMLAH_MAKSIMUM_INTERUPSI};
 pub use memori::{JenisWilayah, WilayahMemori};
 pub use pemuat::{InformasiPemuat, KesalahanPemuat, TANDA_PEMUAT, VERSI_PEMUAT};
