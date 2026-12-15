@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.hasil-uji/
+keluaran/
+berkas-sementara/
