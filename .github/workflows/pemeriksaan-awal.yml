@@ -1,0 +1,20 @@
+name: Pemeriksaan Awal NUSANTARA OS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  periksa-fondasi:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil sumber
+        uses: actions/checkout@v4
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Periksa struktur dan prinsip Phase 1
+        run: python3 alat/periksa_phase1.py
