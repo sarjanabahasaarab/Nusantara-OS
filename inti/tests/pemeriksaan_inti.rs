@@ -72,3 +72,64 @@ fn menolak_peta_memori_pemuat_yang_saling_tumpang_tindih() {
     let info = InformasiPemuat::baru(TANDA_PEMUAT, VERSI_PEMUAT, Arsitektur::PerangkatArm64, &wilayah);
     assert_eq!(info.validasi(), Err(KesalahanPemuat::PetaMemoriBertumpangTindih));
 }
+
+#[test]
+fn alokasi_bingkai_berurutan_sampai_habis() {
+    use inti_nusantara::{KesalahanBingkai, PengelolaBingkai, UKURAN_BINGKAI};
+    let mut peta = [0u64; 1];
+    let mut pengelola = PengelolaBingkai::baru(0x1000, UKURAN_BINGKAI * 3, &mut peta).unwrap();
+    assert_eq!(pengelola.jumlah_tersedia(), 3);
+    assert_eq!(pengelola.alokasikan(), Ok(0x1000));
+    assert_eq!(pengelola.alokasikan(), Ok(0x2000));
+    assert_eq!(pengelola.alokasikan(), Ok(0x3000));
+    assert_eq!(pengelola.alokasikan(), Err(KesalahanBingkai::MemoriHabis));
+    assert_eq!(pengelola.jumlah_terpakai(), 3);
+}
+
+#[test]
+fn bingkai_yang_dilepas_dapat_digunakan_kembali() {
+    use inti_nusantara::{PengelolaBingkai, UKURAN_BINGKAI};
+    let mut peta = [0u64; 1];
+    let mut pengelola = PengelolaBingkai::baru(0x8000, UKURAN_BINGKAI * 2, &mut peta).unwrap();
+    assert_eq!(pengelola.alokasikan(), Ok(0x8000));
+    assert_eq!(pengelola.alokasikan(), Ok(0x9000));
+    assert_eq!(pengelola.lepaskan(0x8000), Ok(()));
+    assert_eq!(pengelola.jumlah_tersedia(), 1);
+    assert_eq!(pengelola.alokasikan(), Ok(0x8000));
+}
+
+#[test]
+fn menolak_pelepasan_bingkai_yang_tidak_sah() {
+    use inti_nusantara::{KesalahanBingkai, PengelolaBingkai, UKURAN_BINGKAI};
+    let mut peta = [0u64; 1];
+    let mut pengelola = PengelolaBingkai::baru(0x10000, UKURAN_BINGKAI * 2, &mut peta).unwrap();
+    assert_eq!(pengelola.lepaskan(0x10001), Err(KesalahanBingkai::AlamatTidakSelaras));
+    assert_eq!(pengelola.lepaskan(0x0f000), Err(KesalahanBingkai::AlamatDiLuarWilayah));
+    assert_eq!(pengelola.lepaskan(0x12000), Err(KesalahanBingkai::AlamatDiLuarWilayah));
+    assert_eq!(pengelola.lepaskan(0x10000), Err(KesalahanBingkai::BingkaiSudahBebas));
+    let alamat = pengelola.alokasikan().unwrap();
+    assert_eq!(pengelola.lepaskan(alamat), Ok(()));
+    assert_eq!(pengelola.lepaskan(alamat), Err(KesalahanBingkai::BingkaiSudahBebas));
+}
+
+#[test]
+fn menolak_wilayah_dan_peta_bit_yang_tidak_memadai() {
+    use inti_nusantara::{KesalahanBingkai, PengelolaBingkai, UKURAN_BINGKAI};
+    let mut peta = [0u64; 1];
+    assert!(matches!(
+        PengelolaBingkai::baru(0x1001, UKURAN_BINGKAI, &mut peta),
+        Err(KesalahanBingkai::DasarTidakSelaras)
+    ));
+    assert!(matches!(
+        PengelolaBingkai::baru(0x1000, UKURAN_BINGKAI + 1, &mut peta),
+        Err(KesalahanBingkai::UkuranTidakSelaras)
+    ));
+    assert!(matches!(
+        PengelolaBingkai::baru(0x1000, 0, &mut peta),
+        Err(KesalahanBingkai::WilayahKosong)
+    ));
+    assert!(matches!(
+        PengelolaBingkai::baru(0x1000, UKURAN_BINGKAI * 65, &mut peta),
+        Err(KesalahanBingkai::PetaBitTidakCukup)
+    ));
+}
