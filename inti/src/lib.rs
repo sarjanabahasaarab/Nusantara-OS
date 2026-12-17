@@ -10,6 +10,7 @@ pub mod interupsi;
 pub mod idt_x86_64;
 pub mod idtr_x86_64;
 pub mod pengecualian_x86_64;
+pub mod bingkai_pengecualian_x86_64;
 pub mod memori;
 pub mod pemuat;
 
