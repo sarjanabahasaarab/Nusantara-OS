@@ -6,7 +6,8 @@
 
 pub mod keadaan;
 pub mod bingkai;
-pub mod interupsi;\npub mod idt_x86_64;
+pub mod interupsi;
+pub mod idt_x86_64;
 pub mod memori;
 pub mod pemuat;
 
