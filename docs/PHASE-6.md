@@ -13,7 +13,7 @@ Membangun representasi operand register IDTR mode 64-bit yang dapat diuji sebelu
 Modul ini tidak menjalankan LIDT, tidak mengubah status interupsi CPU, tidak membuat stub assembly, dan belum diuji pada mesin/QEMU. Pemasangan IDTR membutuhkan tahap arsitektur khusus dengan pengamanan privilege dan penanganan kegagalan.
 
 ## Kriteria penerimaan
-- [ ] Implementasi operand IDTR 10-byte selesai.
-- [ ] Semua pengujian IDTR lulus di GitHub Actions.
-- [ ] Pengujian pustaka inti yang sudah ada tetap lulus.
+- [x] Implementasi operand IDTR 10-byte selesai.
+- [x] Semua pengujian IDTR lulus di GitHub Actions pada pemeriksaan CI commit gabungan Phase 6.
+- [x] Pengujian pustaka inti yang sudah ada tetap lulus pada pemeriksaan CI commit gabungan Phase 6.
 - [ ] Integrasi instruksi LIDT tetap ditunda sampai tersedia target boot dan pengujian QEMU.
